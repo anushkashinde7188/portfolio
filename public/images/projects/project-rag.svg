@@ -19,24 +19,24 @@
   <path d="M324 242 H276" stroke="#6B5285" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
 
   <!-- Step 1: PyPDF -->
-  <rect x="64" y="68" width="212" height="88" rx="18" fill="#E9DFF8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="170" y="106" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="22" font-weight="600">1. PyPDF + LangChain</text>
-  <text x="170" y="132" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="16" font-weight="500">PDF Parsing &amp; Chunking</text>
+  <rect x="58" y="68" width="222" height="88" rx="18" fill="#E9DFF8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="169" y="106" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="17.5" font-weight="600">1. PyPDF + LangChain</text>
+  <text x="169" y="132" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="15" font-weight="500">PDF Parsing &amp; Chunking</text>
 
   <!-- Step 2: Embeddings -->
-  <rect x="324" y="68" width="212" height="88" rx="18" fill="#F3DDE6" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="430" y="106" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="22" font-weight="600">2. BAAI/bge-m3</text>
-  <text x="430" y="132" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="16" font-weight="500">Hugging Face Embeddings</text>
+  <rect x="320" y="68" width="222" height="88" rx="18" fill="#F3DDE6" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="431" y="106" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="19" font-weight="600">2. BAAI/bge-m3</text>
+  <text x="431" y="132" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="15" font-weight="500">Hugging Face Embeddings</text>
 
   <!-- Step 3: ChromaDB -->
-  <rect x="324" y="196" width="212" height="88" rx="18" fill="#DEF0F7" fill-opacity="0.95" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="430" y="234" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="22" font-weight="600">3. ChromaDB</text>
-  <text x="430" y="260" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="16" font-weight="500">Semantic Vector Retrieval</text>
+  <rect x="320" y="196" width="222" height="88" rx="18" fill="#DEF0F7" fill-opacity="0.95" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="431" y="234" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="19" font-weight="600">3. ChromaDB</text>
+  <text x="431" y="260" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="15" font-weight="500">Semantic Vector Retrieval</text>
 
   <!-- Step 4: DeepSeek API -->
-  <rect x="64" y="196" width="212" height="88" rx="18" fill="#302839"/>
-  <text x="170" y="234" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="600">4. DeepSeek API</text>
-  <text x="170" y="260" text-anchor="middle" fill="#E9DFF8" font-family="sans-serif" font-size="16" font-weight="500">Grounded Streamlit Q&amp;A</text>
+  <rect x="58" y="196" width="222" height="88" rx="18" fill="#302839"/>
+  <text x="169" y="234" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="19" font-weight="600">4. DeepSeek API</text>
+  <text x="169" y="260" text-anchor="middle" fill="#E9DFF8" font-family="sans-serif" font-size="15" font-weight="500">Grounded Streamlit Q&amp;A</text>
 
   <text x="300" y="346" text-anchor="middle" fill="#5F5768" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="1.4">CONCEPTUAL ARCHITECTURE · RAG PIPELINE</text>
 </svg>

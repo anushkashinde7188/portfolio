@@ -94,24 +94,29 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <Link
           href={`/projects/${project.slug}`}
           aria-label={`View ${project.title} details`}
-          className={`relative block overflow-hidden rounded-2xl border border-white/85 bg-white/70 ${
-            project.size === "wide" ? "aspect-[16/10] lg:order-2" : "aspect-[16/10]"
+          className={`flex flex-col overflow-hidden rounded-2xl border border-white/85 bg-white/75 ${
+            project.size === "wide" ? "lg:order-2" : ""
           }`}
         >
-          <Image
-            src={project.imagePath}
-            alt={project.imageAlt}
-            fill
-            loading={isEager ? "eager" : "lazy"}
-            fetchPriority={isEager && index === 0 ? "high" : undefined}
-            sizes={imageSizes}
-            className={`${isIllustration ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.02]`}
-          />
           {isIllustration ? (
-            <span className="absolute top-2.5 left-2.5 rounded-full border border-white/90 bg-white/90 px-2.5 py-0.5 text-xs font-medium text-[#302839] shadow-xs">
-              Architecture Illustration
-            </span>
+            <div className="flex items-center justify-between border-b border-white/80 bg-white/75 px-3 py-1.5 text-xs font-medium text-[#534D59]">
+              <span>Architecture Illustration</span>
+              <span aria-hidden="true" className="text-[#6B5285]">
+                Diagram
+              </span>
+            </div>
           ) : null}
+          <div className="relative aspect-[16/10] w-full overflow-hidden">
+            <Image
+              src={project.imagePath}
+              alt={project.imageAlt}
+              fill
+              loading={isEager ? "eager" : "lazy"}
+              fetchPriority={isEager && index === 0 ? "high" : undefined}
+              sizes={imageSizes}
+              className={`${isIllustration ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.02]`}
+            />
+          </div>
         </Link>
 
         {/* Editorial Content */}

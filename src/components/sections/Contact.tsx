@@ -339,10 +339,10 @@ export function Contact({ resumePath }: ContactProps) {
 
                     {/* Email block */}
                     {profileData.email ? (
-                      <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <div className="flex items-center gap-2 pt-1">
                         <a
                           href={`mailto:${profileData.email}`}
-                          className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-full border border-white/85 bg-white/80 px-4 py-2 text-sm font-medium text-[#242129] transition hover:bg-white"
+                          className="inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-full border border-white/85 bg-white/80 px-3.5 py-2 text-[13px] font-medium text-[#242129] transition hover:bg-white sm:px-4 sm:text-sm"
                         >
                           <Mail className="h-4 w-4 shrink-0 text-[#6B5285]" aria-hidden="true" />
                           <span className="truncate">{profileData.email}</span>

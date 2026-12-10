@@ -118,22 +118,25 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <div
             className={`mt-8 overflow-hidden rounded-[1.5rem] border ${surface.border} ${surface.bg} p-3 sm:mt-10 sm:rounded-[2rem] sm:p-6`}
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/85 bg-white/75 sm:rounded-2xl">
-              <Image
-                src={project.imagePath}
-                alt={project.imageAlt}
-                fill
-                preload
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) calc(100vw - 4rem), 960px"
-                className={isIllustration ? "object-contain" : "object-cover"}
-              />
+            <div className="overflow-hidden rounded-xl border border-white/85 bg-white/80 sm:rounded-2xl">
               {isIllustration ? (
-                <span className="absolute top-3 left-3 rounded-full border border-white/90 bg-white/90 px-3 py-1 text-xs font-medium text-[#302839] shadow-xs">
-                  Conceptual Architecture Illustration
-                </span>
+                <div className="flex items-center justify-between border-b border-white/85 bg-white/85 px-4 py-2 text-xs font-medium text-[#534D59]">
+                  <span>Conceptual Architecture Illustration</span>
+                  <span className="text-[#6B5285]">{project.category}</span>
+                </div>
               ) : null}
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src={project.imagePath}
+                  alt={project.imageAlt}
+                  fill
+                  preload
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) calc(100vw - 4rem), 960px"
+                  className={isIllustration ? "object-contain" : "object-cover"}
+                />
+              </div>
             </div>
           </div>
 

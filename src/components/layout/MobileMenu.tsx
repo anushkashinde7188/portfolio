@@ -130,14 +130,14 @@ export function MobileMenu({
           animate={{ opacity: 1 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-[#FAF7F5]/[0.985] md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-[#FAF7F5] md:hidden"
           style={{
             paddingTop: "max(0.5rem, env(safe-area-inset-top, 0px))",
             paddingBottom: "max(1.5rem, env(safe-area-inset-bottom, 0px))",
             paddingLeft: "max(1.25rem, env(safe-area-inset-left, 0px))",
             paddingRight: "max(1.25rem, env(safe-area-inset-right, 0px))",
             backgroundImage:
-              "radial-gradient(65% 45% at 12% 10%, rgba(233,223,248,0.65), transparent 72%), radial-gradient(60% 45% at 88% 88%, rgba(222,240,247,0.6), transparent 72%)",
+              "radial-gradient(65% 45% at 12% 10%, rgba(233,223,248,0.55), transparent 72%), radial-gradient(60% 45% at 88% 88%, rgba(222,240,247,0.5), transparent 72%)",
           }}
         >
           {/* Header row aligned with sticky navbar */}
