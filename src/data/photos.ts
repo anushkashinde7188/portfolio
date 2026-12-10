@@ -18,7 +18,7 @@ export const curatedPhotos = {
     id: "about-golden-hour",
     src: "/images/profile/WhatsApp Image 2026-12-10 at 11.41.43 PM.jpeg",
     alt: "Portrait of Anushka Shinde in natural warm sunlight",
-    objectPosition: "50% 20%",
+    objectPosition: "46% 12%",
     label: "01",
   },
   aboutTraditional: {
@@ -32,7 +32,7 @@ export const curatedPhotos = {
     id: "journey-portrait",
     src: "/images/profile/WhatsApp Image 2026-12-10 at 11.55.49 PM.jpeg",
     alt: "Candid portrait of Anushka Shinde",
-    objectPosition: "42% 18%",
+    objectPosition: "36% 14%",
     label: "03",
   },
 } as const satisfies Record<string, CuratedPhoto>;

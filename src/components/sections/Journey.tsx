@@ -28,10 +28,14 @@ export function Journey() {
   const journeyPhoto = curatedPhotos.journeyPortrait;
 
   return (
-    <section ref={sectionRef} id="journey" className="relative py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          {/* Left Sticky Editorial Intro + Journey Portrait */}
+    <section
+      ref={sectionRef}
+      id="journey"
+      className="relative scroll-mt-20 py-12 sm:py-18 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          {/* Left Sticky Editorial Intro + Compact Journey Portrait */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <SectionHeading
               eyebrow="04 / MY JOURNEY"
@@ -40,29 +44,33 @@ export function Journey() {
               subtitle="Hands-on internships in AI and full-stack development alongside my academic path in computer applications."
             />
 
-            <Reveal delay={0.14} className="mt-8 max-w-[290px]">
+            <Reveal delay={0.08} className="mt-5 max-w-[155px] sm:mt-7 sm:max-w-[195px] lg:mt-8 lg:max-w-[235px]">
               <div className="relative">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 rounded-full bg-[#DEF0F7]/70 blur-2xl"
+                  className="pointer-events-none absolute -inset-5 rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(222,240,247,0.75) 0%, transparent 72%)",
+                  }}
                 />
-                <div className="relative rounded-t-full rounded-b-[1.75rem] border border-[#302839]/25 bg-white/30 p-2.5 backdrop-blur-sm">
+                <div className="relative rounded-t-full rounded-b-[1.5rem] border border-[#302839]/25 bg-white/45 p-2 sm:rounded-b-[1.75rem] sm:p-2.5">
                   <FourPointSparkle
-                    size={20}
+                    size={18}
                     className="animate-slow-float pointer-events-none absolute -top-2 -right-2 z-20 text-[#302839]"
                   />
                   <button
                     type="button"
                     onClick={() => openPhoto(journeyPhoto)}
                     aria-label={`Preview ${journeyPhoto.alt}`}
-                    className="group relative block aspect-[3/4] w-full overflow-hidden rounded-t-full rounded-b-[1.35rem] bg-[#EFEAE6]"
+                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-[1.15rem] bg-[#EFEAE6] sm:rounded-b-[1.35rem]"
                   >
                     <Image
                       src={journeyPhoto.src}
                       alt={journeyPhoto.alt}
                       fill
                       loading={isEager ? "eager" : "lazy"}
-                      sizes="(max-width: 1024px) 70vw, 290px"
+                      sizes="(max-width: 640px) 155px, (max-width: 1024px) 195px, 235px"
                       style={{ objectPosition: journeyPhoto.objectPosition }}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
@@ -73,11 +81,11 @@ export function Journey() {
           </div>
 
           {/* Right Vertical Editorial Timeline */}
-          <div ref={containerRef} className="relative space-y-6">
+          <div ref={containerRef} className="relative space-y-5 sm:space-y-6">
             {/* Static track */}
             <div
               aria-hidden="true"
-              className="absolute top-6 bottom-6 left-[9px] w-px bg-[#302839]/12"
+              className="absolute top-6 bottom-6 left-[9px] w-px bg-[#302839]/15"
             />
             {/* Scroll-driven animated progress line */}
             <motion.div
@@ -87,7 +95,7 @@ export function Journey() {
                   ? { scaleY: 1 }
                   : { scaleY: lineScaleY, originY: 0 }
               }
-              className="absolute top-6 bottom-6 left-[9px] w-px bg-gradient-to-b from-[#AA91CE] via-[#806899] to-[#DEF0F7]"
+              className="absolute top-6 bottom-6 left-[9px] w-px bg-gradient-to-b from-[#9678BE] via-[#6B5285] to-[#DEF0F7]"
             />
 
             {experienceData.map((exp, idx) => (

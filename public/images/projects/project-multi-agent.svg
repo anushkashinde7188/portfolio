@@ -1,35 +1,49 @@
-<svg width="800" height="540" viewBox="0 0 800 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="600" height="375" viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg-ma" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg-ma" x1="0" y1="0" x2="600" y2="375" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FAF1F4"/>
       <stop offset="55%" stop-color="#FAF7F5"/>
       <stop offset="100%" stop-color="#F3DDE6"/>
     </linearGradient>
     <radialGradient id="glow-ma" cx="50%" cy="45%" r="48%">
-      <stop offset="0%" stop-color="#AA91CE" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#AA91CE" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#9678BE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#9678BE" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="800" height="540" rx="28" fill="url(#bg-ma)"/>
-  <circle cx="400" cy="260" r="240" fill="url(#glow-ma)"/>
-  <ellipse cx="400" cy="270" rx="265" ry="155" stroke="#806899" stroke-opacity="0.2" stroke-dasharray="6 6" stroke-width="1.25"/>
-  <path d="M400 135 C400 185, 235 215, 220 295" stroke="#806899" stroke-opacity="0.4" stroke-width="1.5"/>
-  <path d="M400 135 L400 295" stroke="#806899" stroke-opacity="0.4" stroke-width="1.5"/>
-  <path d="M400 135 C400 185, 565 215, 580 295" stroke="#806899" stroke-opacity="0.4" stroke-width="1.5"/>
-  <path d="M220 355 C260 405, 340 420, 400 420 C460 420, 540 405, 580 355" stroke="#AA91CE" stroke-opacity="0.45" stroke-width="1.5"/>
-  <rect x="295" y="78" width="210" height="62" rx="31" fill="#FFFFFF" fill-opacity="0.82" stroke="#FFFFFF"/>
-  <text x="400" y="106" text-anchor="middle" fill="#302839" font-family="Georgia, serif" font-size="16" font-weight="600">LangGraph Orchestrator</text>
-  <text x="400" y="125" text-anchor="middle" fill="#625D67" font-family="sans-serif" font-size="11">FastAPI · AsyncIO · Pydantic</text>
-  <rect x="135" y="295" width="165" height="64" rx="20" fill="#FFFFFF" fill-opacity="0.76" stroke="#FFFFFF"/>
-  <text x="217" y="324" text-anchor="middle" fill="#302839" font-family="sans-serif" font-size="14" font-weight="600">Tavily Search</text>
-  <text x="217" y="342" text-anchor="middle" fill="#827986" font-family="sans-serif" font-size="11">Real-Time Web Agent</text>
-  <rect x="318" y="295" width="165" height="64" rx="20" fill="#E9DFF8" fill-opacity="0.78" stroke="#FFFFFF"/>
-  <text x="400" y="324" text-anchor="middle" fill="#302839" font-family="sans-serif" font-size="14" font-weight="600">LangChain</text>
-  <text x="400" y="342" text-anchor="middle" fill="#625D67" font-family="sans-serif" font-size="11">OpenRouter Models</text>
-  <rect x="500" y="295" width="165" height="64" rx="20" fill="#DEF0F7" fill-opacity="0.78" stroke="#FFFFFF"/>
-  <text x="582" y="324" text-anchor="middle" fill="#302839" font-family="sans-serif" font-size="14" font-weight="600">Citation Agent</text>
-  <text x="582" y="342" text-anchor="middle" fill="#625D67" font-family="sans-serif" font-size="11">Structured Synthesis</text>
-  <rect x="302" y="395" width="196" height="52" rx="26" fill="#302839"/>
-  <text x="400" y="426" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="500">Cited Research Report</text>
-  <text x="400" y="498" text-anchor="middle" fill="#806899" font-family="sans-serif" font-size="11" letter-spacing="1.8">MULTI-AGENT DEEP WEB RESEARCH</text>
+  <rect width="600" height="375" rx="22" fill="url(#bg-ma)"/>
+  <circle cx="300" cy="185" r="175" fill="url(#glow-ma)"/>
+
+  <!-- Orchestration connections -->
+  <path d="M300 108 C300 142, 130 140, 120 174" stroke="#6B5285" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M300 108 V174" stroke="#6B5285" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M300 108 C300 142, 470 140, 480 174" stroke="#6B5285" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M120 250 C140 282, 205 288, 232 288" stroke="#6B5285" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M300 250 V268" stroke="#6B5285" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M480 250 C460 282, 395 288, 368 288" stroke="#6B5285" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Top Orchestrator -->
+  <rect x="135" y="34" width="330" height="74" rx="37" fill="#FFFFFF" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="300" y="67" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="22" font-weight="600">LangGraph Orchestrator</text>
+  <text x="300" y="91" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="15.5" font-weight="500">FastAPI · AsyncIO · Pydantic</text>
+
+  <!-- Agent 1 -->
+  <rect x="34" y="174" width="166" height="76" rx="18" fill="#FFFFFF" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="117" y="208" text-anchor="middle" fill="#242129" font-family="sans-serif" font-size="18.5" font-weight="600">Tavily Search</text>
+  <text x="117" y="232" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="14.5">Live Web Agent</text>
+
+  <!-- Agent 2 -->
+  <rect x="217" y="174" width="166" height="76" rx="18" fill="#E9DFF8" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="300" y="208" text-anchor="middle" fill="#242129" font-family="sans-serif" font-size="18.5" font-weight="600">LangChain</text>
+  <text x="300" y="232" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="14.5">OpenRouter Models</text>
+
+  <!-- Agent 3 -->
+  <rect x="400" y="174" width="166" height="76" rx="18" fill="#DEF0F7" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="483" y="208" text-anchor="middle" fill="#242129" font-family="sans-serif" font-size="18.5" font-weight="600">Citation Agent</text>
+  <text x="483" y="232" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="14.5">Structured Output</text>
+
+  <!-- Final Report -->
+  <rect x="165" y="268" width="270" height="48" rx="24" fill="#302839"/>
+  <text x="300" y="298" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="17" font-weight="600">Cited Research Report</text>
+
+  <text x="300" y="348" text-anchor="middle" fill="#5F5768" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="1.4">CONCEPTUAL ARCHITECTURE · MULTI-AGENT</text>
 </svg>

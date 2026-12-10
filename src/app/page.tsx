@@ -1,5 +1,5 @@
 import { profileData } from "@/data/profile";
-import { resolvePortraitAsset, resolveResumeAsset } from "@/lib/assets";
+import { resolvePortraitAsset, resolveResumePath } from "@/lib/assets";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { LightboxProvider } from "@/components/ui/PhotoLightbox";
@@ -14,7 +14,7 @@ import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
   const portraitSrc = resolvePortraitAsset(profileData.portraitPath);
-  const resumeAvailable = resolveResumeAsset(profileData.resumePath);
+  const resumePath = resolveResumePath(profileData.resumePath);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,14 +55,14 @@ export default function HomePage() {
       <Navbar />
       <LightboxProvider>
         <main id="main-content" className="flex-1">
-          <Hero portraitSrc={portraitSrc} resumeAvailable={resumeAvailable} />
+          <Hero portraitSrc={portraitSrc} resumePath={resumePath} />
           <About />
           <Projects />
           <AIExpertise />
           <Skills />
           <Journey />
           <Achievements />
-          <Contact resumeAvailable={resumeAvailable} />
+          <Contact resumePath={resumePath} />
         </main>
       </LightboxProvider>
       <Footer />

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   DM_Sans,
@@ -10,15 +10,15 @@ import { GrainOverlay } from "@/components/decorative/GrainOverlay";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
+  style: ["normal"],
   variable: "--font-playfair",
   display: "swap",
 });
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -32,6 +32,13 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FAF7F5",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -67,10 +74,10 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${cormorant.variable} ${dmSans.variable} antialiased`}
     >
-      <body className="relative min-h-screen bg-[#FAF7F5] text-[#292929]">
+      <body className="relative min-h-screen bg-[#FAF7F5] text-[#242129]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#302839] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-[#302839] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>

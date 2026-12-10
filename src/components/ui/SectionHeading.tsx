@@ -19,19 +19,19 @@ export function SectionHeading({
 
   return (
     <Reveal className={alignment}>
-      <p className="mb-3 text-xs font-medium tracking-[0.22em] text-[#827986] uppercase">
+      <p className="mb-2.5 text-xs font-medium tracking-[0.2em] text-[#5F5768] uppercase sm:mb-3">
         {eyebrow}
       </p>
-      <h2 className="font-playfair text-[clamp(2.25rem,4vw,4rem)] leading-[1.08] font-medium tracking-[-0.02em] text-[#292929]">
+      <h2 className="font-playfair text-[clamp(1.95rem,4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.02em] text-[#242129]">
         {titleLead}{" "}
         {titleAccent ? (
-          <span className="font-cormorant italic font-normal text-[#806899]">
+          <span className="font-cormorant italic font-normal text-[#6B5285]">
             {titleAccent}
           </span>
         ) : null}
       </h2>
       {subtitle ? (
-        <p className="mt-4 text-base leading-relaxed text-[#625D67] sm:text-lg">
+        <p className="mt-3 text-[0.98rem] leading-relaxed text-[#534D59] sm:mt-4 sm:text-lg">
           {subtitle}
         </p>
       ) : null}

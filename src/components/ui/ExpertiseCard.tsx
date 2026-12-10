@@ -21,10 +21,10 @@ export function ExpertiseCard({ item }: { item: ExpertiseCardItem }) {
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.65} aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <h3 className="font-dm text-[0.95rem] font-semibold tracking-[-0.01em] text-[#292929]">
+          <h3 className="font-dm text-[0.95rem] font-semibold tracking-[-0.01em] text-[#242129]">
             {item.title}
           </h3>
-          <p className="mt-1 text-[0.8125rem] leading-[1.45] text-[#625D67]">
+          <p className="mt-1 text-[0.835rem] leading-[1.45] text-[#534D59]">
             {item.description}
           </p>
         </div>

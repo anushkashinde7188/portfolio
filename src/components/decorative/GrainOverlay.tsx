@@ -2,20 +2,12 @@ export function GrainOverlay() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] opacity-[0.032] mix-blend-multiply"
-    >
-      <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-        <filter id="editorial-paper-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.82"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#editorial-paper-grain)" />
-      </svg>
-    </div>
+      className="pointer-events-none fixed inset-0 z-[1] hidden opacity-[0.025] md:block"
+      style={{
+        backgroundImage:
+          "radial-gradient(rgba(48, 40, 57, 0.55) 0.5px, transparent 0.5px)",
+        backgroundSize: "14px 14px",
+      }}
+    />
   );
 }

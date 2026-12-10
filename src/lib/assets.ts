@@ -18,8 +18,6 @@ const PORTRAIT_CANDIDATES = [
 
 /**
  * Checks on the server whether a real portrait image exists inside public/images/profile/.
- * Returns the public URL path if found, or null so the UI renders an editorial placeholder
- * without generating a fake AI face or broken image link.
  */
 export function resolvePortraitAsset(configuredPath?: string): string | null {
   try {
@@ -52,14 +50,28 @@ export function resolvePortraitAsset(configuredPath?: string): string | null {
 }
 
 /**
- * Checks whether the résumé PDF has been added to public/resume/Anushka_Shinde_Resume.pdf.
+ * Resolves the résumé PDF path inside public/resume/ if available, or returns null.
  */
-export function resolveResumeAsset(configuredPath: string): boolean {
+export function resolveResumePath(configuredPath: string): string | null {
   try {
     const publicDir = path.join(process.cwd(), "public");
     const fullPath = path.join(publicDir, configuredPath.replace(/^\//, ""));
-    return fs.existsSync(fullPath);
+    if (fs.existsSync(fullPath)) {
+      return configuredPath;
+    }
+
+    const resumeDir = path.join(publicDir, "resume");
+    if (fs.existsSync(resumeDir)) {
+      const files = fs.readdirSync(resumeDir).sort();
+      const firstPdf = files.find(
+        (file) => path.extname(file).toLowerCase() === ".pdf"
+      );
+      if (firstPdf) {
+        return `/resume/${firstPdf}`;
+      }
+    }
   } catch {
-    return false;
+    return null;
   }
+  return null;
 }

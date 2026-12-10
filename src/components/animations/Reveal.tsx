@@ -14,8 +14,8 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.65,
-  y = 18,
+  duration = 0.42,
+  y = 12,
   className = "",
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
@@ -28,10 +28,10 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
         duration,
-        delay,
+        delay: Math.min(delay, 0.14),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
@@ -45,18 +45,20 @@ interface HeroRevealProps {
   children: ReactNode;
   delay?: number;
   y?: number;
+  immediate?: boolean;
   className?: string;
 }
 
 export function HeroReveal({
   children,
   delay = 0,
-  y = 14,
+  y = 8,
+  immediate = false,
   className = "",
 }: HeroRevealProps) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
+  if (prefersReduced || immediate) {
     return <div className={className}>{children}</div>;
   }
 
@@ -65,8 +67,8 @@ export function HeroReveal({
       initial={{ opacity: 0, y }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.6,
-        delay,
+        duration: 0.36,
+        delay: Math.min(delay, 0.18),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={className}

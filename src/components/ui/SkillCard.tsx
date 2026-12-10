@@ -39,15 +39,15 @@ function TechGlyph({ iconKey }: { iconKey: string }) {
       );
     case "typescript":
       return (
-        <span className="font-dm text-[10px] font-bold tracking-tight">TS</span>
+        <span className="font-dm text-[11px] font-bold tracking-tight">TS</span>
       );
     case "javascript":
       return (
-        <span className="font-dm text-[10px] font-bold tracking-tight">JS</span>
+        <span className="font-dm text-[11px] font-bold tracking-tight">JS</span>
       );
     case "python":
       return (
-        <span className="font-dm text-[10px] font-bold tracking-tight">PY</span>
+        <span className="font-dm text-[11px] font-bold tracking-tight">PY</span>
       );
     case "tailwind":
       return (
@@ -101,8 +101,8 @@ function TechGlyph({ iconKey }: { iconKey: string }) {
 
 function SkillPill({ skill }: { skill: SkillItem }) {
   return (
-    <div className="group/pill inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/65 px-3.5 py-2 text-xs font-medium text-[#292929] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/95">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF7F5] text-[#302839] transition-transform duration-300 group-hover/pill:scale-110">
+    <div className="group/pill inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/75 px-3 py-1.5 text-[13px] font-medium text-[#242129] transition-colors duration-300 hover:bg-white">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF7F5] text-[#302839]">
         <TechGlyph iconKey={skill.iconKey} />
       </span>
       <span>{skill.name}</span>
@@ -112,21 +112,19 @@ function SkillPill({ skill }: { skill: SkillItem }) {
 
 export function SkillCard({ category }: { category: SkillCategory }) {
   const surface = SURFACE_STYLES[category.surface];
-  const spanClass =
-    category.span === "wide" ? "lg:col-span-7" : "lg:col-span-5";
 
   return (
     <article
-      className={`rounded-[1.75rem] border ${surface.border} ${surface.bg} flex h-full flex-col justify-between p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(48,40,57,0.06)] sm:p-7 ${spanClass}`}
+      className={`rounded-[1.5rem] border ${surface.border} ${surface.bg} flex h-full flex-col justify-between p-4 sm:rounded-[1.75rem] sm:p-6 md:backdrop-blur-md transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(48,40,57,0.06)]`}
     >
       <div>
-        <h3 className="font-playfair text-xl font-medium text-[#292929] sm:text-2xl">
+        <h3 className="font-playfair text-xl font-medium text-[#242129] sm:text-2xl">
           {category.title}
         </h3>
-        <p className="mt-1.5 text-sm text-[#625D67]">{category.subtitle}</p>
+        <p className="mt-1 text-sm text-[#534D59]">{category.subtitle}</p>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2.5">
+      <div className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:gap-2.5">
         {category.skills.map((skill) => (
           <SkillPill key={skill.name} skill={skill} />
         ))}

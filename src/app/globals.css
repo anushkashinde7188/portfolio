@@ -8,25 +8,26 @@
   --pastel-peach: #faddd8;
   --pastel-mint: #e3f4dc;
   --pastel-blue: #def0f7;
-  --accent-lavender: #aa91ce;
-  --accent-violet: #806899;
+  --accent-lavender: #9678be;
+  --accent-text: #725596;
+  --accent-violet: #6b5285;
   --dark-plum: #302839;
 
-  /* Typography & Ink */
-  --text-primary: #292929;
-  --text-secondary: #625d67;
-  --text-muted: #827986;
+  /* Typography & Ink (WCAG AA compliant on pastel & ivory surfaces) */
+  --text-primary: #242129;
+  --text-secondary: #534d59;
+  --text-muted: #5f5768;
   --white: #ffffff;
 
   /* Glassmorphism & Surfaces */
-  --glass-bg: rgba(255, 255, 255, 0.35);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.54);
-  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.75);
   --orbital-stroke: rgba(48, 40, 57, 0.28);
 
   /* Layout & Spacing */
   --max-width-container: 1440px;
-  --nav-height: 4.5rem;
+  --nav-height: 4rem;
 }
 
 @theme inline {
@@ -37,6 +38,7 @@
   --color-pastel-mint: var(--pastel-mint);
   --color-pastel-blue: var(--pastel-blue);
   --color-accent-lavender: var(--accent-lavender);
+  --color-accent-text: var(--accent-text);
   --color-accent-violet: var(--accent-violet);
   --color-dark-plum: var(--dark-plum);
   --color-text-primary: var(--text-primary);
@@ -50,8 +52,10 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 0.75rem);
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,7 +68,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -94,28 +98,36 @@ body {
   font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Glass card matching reference */
+/* Glass card matching reference (lightweight on mobile, blurred on desktop) */
 .glass-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-radius: 1.25rem;
-  box-shadow: 0 8px 30px rgba(48, 40, 57, 0.035);
+  box-shadow: 0 8px 28px rgba(48, 40, 57, 0.04);
+}
+
+@media (min-width: 768px) {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 .glass-card-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.glass-card-hover:hover {
-  background: rgba(255, 255, 255, 0.52);
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 14px 36px rgba(48, 40, 57, 0.065);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.62);
+    border-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 14px 36px rgba(48, 40, 57, 0.065);
+    transform: translateY(-3px);
+  }
 }
 
 /* Slow ambient gradient drift */
@@ -140,7 +152,7 @@ body {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-6px) rotate(3deg);
+    transform: translateY(-5px) rotate(2.5deg);
   }
 }
 
@@ -162,8 +174,11 @@ body {
   }
 }
 
-.animate-mesh-drift {
-  animation: meshDrift 28s ease-in-out infinite;
+@media (min-width: 768px) {
+  .animate-mesh-drift {
+    animation: meshDrift 28s ease-in-out infinite;
+    will-change: transform;
+  }
 }
 
 .animate-slow-float {
@@ -188,5 +203,11 @@ body {
   .animate-slow-spin,
   .animate-marquee {
     animation: none !important;
+  }
+
+  .glass-card-hover,
+  .glass-card-hover:hover {
+    transition: none !important;
+    transform: none !important;
   }
 }

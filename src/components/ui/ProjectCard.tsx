@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
@@ -18,19 +18,33 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const prefersReduced = useReducedMotion();
   const cardRef = useRef<HTMLElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const isEager = useViewportEager(cardRef, ["#projects"]);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
   const surface = SURFACE_STYLES[project.surface];
+  const isIllustration = project.imagePath.toLowerCase().endsWith(".svg");
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReduced) return;
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (prefersReduced || e.pointerType !== "mouse") return;
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
       return;
     }
-    const rect = e.currentTarget.getBoundingClientRect();
+    const card = cardRef.current;
+    const spot = spotlightRef.current;
+    if (!card || !spot) return;
+    const rect = card.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
+    spot.style.background = `radial-gradient(360px circle at ${x}% ${y}%, rgba(255,255,255,0.48), transparent 70%)`;
+    spot.style.opacity = "1";
+  };
+
+  const handlePointerLeave = () => {
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = "0";
+    }
   };
 
   const spanClass =
@@ -42,47 +56,45 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
   const imageSizes =
     project.size === "large"
-      ? "(max-width: 1024px) calc(100vw - 4rem), 55vw"
+      ? "(max-width: 1024px) calc(100vw - 2.5rem), 55vw"
       : project.size === "medium"
-        ? "(max-width: 1024px) calc(100vw - 4rem), 38vw"
-        : "(max-width: 1024px) calc(100vw - 4rem), 45vw";
+        ? "(max-width: 1024px) calc(100vw - 2.5rem), 38vw"
+        : "(max-width: 1024px) calc(100vw - 2.5rem), 45vw";
 
   return (
     <motion.article
       ref={cardRef}
-      initial={prefersReduced || isEager ? false : { opacity: 0, y: 22 }}
+      initial={prefersReduced || isEager ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.65,
-        delay: isEager ? 0 : index * 0.08,
+        duration: 0.45,
+        delay: isEager ? 0 : Math.min(index * 0.05, 0.12),
         ease: [0.22, 1, 0.36, 1],
       }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border ${surface.border} ${surface.bg} p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(48,40,57,0.075)] sm:p-8 ${spanClass}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border ${surface.border} ${surface.bg} p-4 sm:rounded-[1.75rem] sm:p-6 lg:p-7 md:backdrop-blur-md transition-shadow duration-300 hover:shadow-[0_18px_42px_rgba(48,40,57,0.075)] ${spanClass}`}
     >
-      {/* Subtle cursor-following spotlight */}
+      {/* Subtle cursor-following spotlight (desktop mouse only, zero React re-render) */}
       <div
+        ref={spotlightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: spotlight.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255,255,255,0.48), transparent 70%)`,
-        }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
       />
 
       <div
-        className={`relative z-10 grid gap-6 ${
+        className={`relative z-10 grid gap-4 sm:gap-5 ${
           project.size === "wide"
-            ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+            ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-7"
             : "grid-cols-1"
         }`}
       >
-        {/* Visual Preview with Masked Reveal & Gentle Zoom */}
+        {/* Visual Preview */}
         <Link
           href={`/projects/${project.slug}`}
-          className={`relative block overflow-hidden rounded-2xl border border-white/75 bg-white/55 ${
+          aria-label={`View ${project.title} details`}
+          className={`relative block overflow-hidden rounded-2xl border border-white/85 bg-white/70 ${
             project.size === "wide" ? "aspect-[16/10] lg:order-2" : "aspect-[16/10]"
           }`}
         >
@@ -93,11 +105,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             loading={isEager ? "eager" : "lazy"}
             fetchPriority={isEager && index === 0 ? "high" : undefined}
             sizes={imageSizes}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            className={`${isIllustration ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.02]`}
           />
-          {project.isPlaceholder ? (
-            <span className="absolute top-3 left-3 rounded-full border border-white/80 bg-white/80 px-3 py-1 text-[11px] font-medium tracking-wide text-[#625D67] backdrop-blur-sm">
-              Development Placeholder
+          {isIllustration ? (
+            <span className="absolute top-2.5 left-2.5 rounded-full border border-white/90 bg-white/90 px-2.5 py-0.5 text-xs font-medium text-[#302839] shadow-xs">
+              Architecture Illustration
             </span>
           ) : null}
         </Link>
@@ -105,26 +117,26 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Editorial Content */}
         <div className="flex flex-col justify-between">
           <div>
-            <p className="text-xs font-medium tracking-[0.14em] text-[#806899] uppercase">
+            <p className="text-xs font-medium tracking-[0.12em] text-[#6B5285] uppercase">
               {project.category}
             </p>
-            <h3 className="font-playfair mt-2 text-2xl font-medium tracking-[-0.015em] text-[#292929] sm:text-[1.75rem]">
+            <h3 className="font-playfair mt-1.5 text-[1.45rem] leading-snug font-medium tracking-[-0.015em] text-[#242129] sm:mt-2 sm:text-[1.7rem]">
               <Link
                 href={`/projects/${project.slug}`}
-                className="transition-colors hover:text-[#806899]"
+                className="transition-colors hover:text-[#6B5285]"
               >
                 {project.title}
               </Link>
             </h3>
-            <p className="mt-3 text-[0.95rem] leading-relaxed text-[#625D67]">
+            <p className="mt-2.5 text-[0.94rem] leading-relaxed text-[#534D59]">
               {project.summary}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-white/80 bg-white/60 px-3 py-1 text-xs font-medium text-[#302839]"
+                  className="rounded-full border border-white/85 bg-white/75 px-2.5 py-1 text-xs font-medium text-[#302839]"
                 >
                   {tech}
                 </span>
@@ -132,10 +144,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#302839]/10 pt-5">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#302839]/12 pt-4">
             <Link
               href={`/projects/${project.slug}`}
-              className="group/btn inline-flex items-center gap-1.5 text-sm font-medium text-[#302839] transition-colors hover:text-[#806899]"
+              className="group/btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-[#242129] transition-colors hover:bg-white hover:text-[#6B5285]"
             >
               <span>View Project</span>
               <ArrowUpRight
@@ -144,33 +156,35 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               />
             </Link>
 
-            <div className="flex items-center gap-3">
-              {project.githubUrl ? (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} on GitHub`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#302839]/20 bg-white/50 px-3 py-1.5 text-xs font-medium text-[#292929] transition hover:bg-white/85"
-                >
-                  <GitHubIcon className="h-3.5 w-3.5" />
-                  <span>GitHub</span>
-                </a>
-              ) : null}
+            {(project.githubUrl || project.liveUrl) ? (
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} on GitHub`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#302839]/25 bg-white/75 px-3.5 py-2 text-xs font-medium text-[#242129] transition hover:bg-white"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                ) : null}
 
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} live demo`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#302839]/20 bg-white/50 px-3 py-1.5 text-xs font-medium text-[#292929] transition hover:bg-white/85"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Live Demo</span>
-                </a>
-              ) : null}
-            </div>
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} live demo`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#302839] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#242129]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Live Demo</span>
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
