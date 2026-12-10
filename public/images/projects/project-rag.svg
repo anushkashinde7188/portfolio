@@ -20,8 +20,8 @@
 
   <!-- Step 1: PyPDF -->
   <rect x="58" y="68" width="222" height="88" rx="18" fill="#E9DFF8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="169" y="106" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="17.5" font-weight="600">1. PyPDF + LangChain</text>
-  <text x="169" y="132" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="15" font-weight="500">PDF Parsing &amp; Chunking</text>
+  <text x="169" y="106" text-anchor="middle" fill="#242129" font-family="Georgia, serif" font-size="15.5" font-weight="600">1. PyPDF + LangChain</text>
+  <text x="169" y="132" text-anchor="middle" fill="#534D59" font-family="sans-serif" font-size="14.5" font-weight="500">PDF Parsing &amp; Chunking</text>
 
   <!-- Step 2: Embeddings -->
   <rect x="320" y="68" width="222" height="88" rx="18" fill="#F3DDE6" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
